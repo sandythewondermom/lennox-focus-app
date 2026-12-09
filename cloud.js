@@ -3,8 +3,8 @@
   "use strict";
   const C = window.CLOUD_CONFIG || {};
   const CHILD_KEY = "kidsApps.childId";
-  const enabled = !!(C.url && C.key && window.supabase);
-  const sb = enabled ? window.supabase.createClient(C.url, C.key) : null;
+  const enabled = !!(C.url && C.key);
+  let sb = null; // created once the Supabase library has loaded (in the background, so the app never waits for it)
   let user = null, childId = localStorage.getItem(CHILD_KEY), children = [], status = "", timer = null, ready = false;
   const A = () => window.FocusApp;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -97,6 +97,10 @@
       el.innerHTML = `<h2>☁️ Cloud sync</h2><p class="small muted">Not set up yet. Progress is saved on this device only. To sync across devices, add your Supabase details to <code>config.js</code> (see the README).</p>`;
       return;
     }
+    if (!sb) {
+      el.innerHTML = `<h2>☁️ Cloud sync</h2><p class="small muted" id="cloudStatus">${esc(status || "Connecting...")}</p>`;
+      return;
+    }
     if (!user) {
       el.innerHTML = `<h2>☁️ Cloud sync</h2>
         <p class="small">Sign in to save ${esc(window.PROGRAM.childName)}'s progress in your private database and use the app on more than one device.</p>
@@ -142,7 +146,9 @@
 
   function refreshBox() { renderBox(document.getElementById("cloudBox")); }
 
-  if (enabled) {
+  function start() {
+    sb = window.supabase.createClient(C.url, C.key);
+    refreshBox();
     sb.auth.onAuthStateChange((event, session) => {
       const was = user?.id; user = session?.user || null;
       if (user && user.id !== was) {
@@ -150,6 +156,14 @@
       }
       if (!user) { ready = false; refreshBox(); }
     });
+  }
+  if (enabled) {
+    const tag = document.createElement("script");
+    tag.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    tag.async = true;
+    tag.onload = () => { try { start(); } catch (e) { setStatus("Cloud error: " + e.message); } };
+    tag.onerror = () => { status = "Can't reach the cloud right now. Progress is still saved on this device."; refreshBox(); };
+    document.head.appendChild(tag);
   }
 
   window.Cloud = { queue, renderBox, enabled };
