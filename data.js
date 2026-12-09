@@ -1,5 +1,6 @@
 // All program content lives here, so it is easy to edit without touching the app logic.
-// kind: "timer" uses seconds; "reps" shows a tap counter.
+// Every exercise uses a timer of 30 to 60 seconds (Sandy's choice). Grown-ups can adjust each one with -5 s / +5 s during the session.
+// kind: "timer" uses seconds; "reps" (not used now) shows a tap counter.
 window.PROGRAM = {
   childName: "Lennox",
 
@@ -12,45 +13,45 @@ window.PROGRAM = {
 
   phases: [
     {
-      id: 1, name: "Body map and balance", weeks: "Weeks 1 to 4", minutes: "10 to 12 min", emoji: "🐻",
+      id: 1, name: "Body map and balance", weeks: "Weeks 1 to 4", minutes: "about 6 min", emoji: "🐻",
       warmup: null,
       exercises: [
-        { id: "bear", name: "Bear walk", emoji: "🐻", how: "Walk on hands and feet across the room.", dose: "1 min", kind: "timer", secs: 60, works: "Heavy work, shoulders, wake-up" },
-        { id: "crab", name: "Crab walk", emoji: "🦀", how: "Tummy up, walk on hands and feet across the room.", dose: "1 min", kind: "timer", secs: 60, works: "Heavy work, shoulders, wake-up" },
-        { id: "backrock", name: "Back rock", emoji: "🥚", how: "Lie on your back, hug your knees, rock slowly from head to tail.", dose: "10 rocks", kind: "reps", reps: 10, works: "Balance sense, core, calming" },
-        { id: "logroll", name: "Log roll", emoji: "🪵", how: "Arms over your head, roll slowly in a straight line. Then roll back the other way.", dose: "4 each way", kind: "reps", reps: 8, works: "Balance sense, body awareness" },
-        { id: "commando", name: "Commando crawl", emoji: "🪖", how: "Belly on the floor. Pull yourself along with the opposite arm and leg.", dose: "3 lengths of 3 m", kind: "reps", reps: 3, works: "Cross-pattern, early reflex patterns" },
-        { id: "starfish", name: "Starfish", emoji: "⭐", how: "Sitting, curl into a tight ball. Slowly open into a big star: arms, legs, head back. Then curl up again.", dose: "6 slow cycles", kind: "reps", reps: 6, works: "Moro pattern, breathing" },
-        { id: "superman1", name: "Superman", emoji: "🦸", how: "Lie on your tummy. Lift arms, legs and head and hold still.", dose: "Build from 5 to 20 s", kind: "timer", secs: 10, adjustable: true, works: "TLR, core, posture" },
-        { id: "egg1", name: "Egg", emoji: "🥚", how: "Lie on your back, hug your knees, lift your head and hold.", dose: "Build from 5 to 20 s", kind: "timer", secs: 10, adjustable: true, works: "TLR, core, posture" }
+        { id: "bear", name: "Bear walk", emoji: "🐻", how: "Walk on hands and feet across the room.", dose: "60 s", kind: "timer", secs: 60, works: "Heavy work, shoulders, wake-up" },
+        { id: "crab", name: "Crab walk", emoji: "🦀", how: "Tummy up, walk on hands and feet across the room.", dose: "60 s", kind: "timer", secs: 60, works: "Heavy work, shoulders, wake-up" },
+        { id: "backrock", name: "Back rock", emoji: "🥚", how: "Lie on your back, hug your knees, rock slowly from head to tail.", dose: "30 s · about 10 rocks", kind: "timer", secs: 30, works: "Balance sense, core, calming" },
+        { id: "logroll", name: "Log roll", emoji: "🪵", how: "Arms over your head, roll slowly in a straight line. Then roll back the other way.", dose: "45 s · about 4 each way", kind: "timer", secs: 45, works: "Balance sense, body awareness" },
+        { id: "commando", name: "Commando crawl", emoji: "🪖", how: "Belly on the floor. Pull yourself along with the opposite arm and leg.", dose: "60 s · about 3 lengths of 3 m", kind: "timer", secs: 60, works: "Cross-pattern, early reflex patterns" },
+        { id: "starfish", name: "Starfish", emoji: "⭐", how: "Sitting, curl into a tight ball. Slowly open into a big star: arms, legs, head back. Then curl up again.", dose: "45 s · about 6 slow cycles", kind: "timer", secs: 45, works: "Moro pattern, breathing" },
+        { id: "superman1", name: "Superman", emoji: "🦸", how: "Lie on your tummy. Lift arms, legs and head and hold still. If you need a rest, drop down, breathe, and lift again until the timer ends.", dose: "30 s", kind: "timer", secs: 30, works: "TLR, core, posture" },
+        { id: "egg1", name: "Egg", emoji: "🥚", how: "Lie on your back, hug your knees, lift your head and hold. Rest and curl up again if you need to, until the timer ends.", dose: "30 s", kind: "timer", secs: 30, works: "TLR, core, posture" }
       ]
     },
     {
-      id: 2, name: "Reflex patterns", weeks: "Weeks 5 to 8", minutes: "12 to 15 min", emoji: "🦎",
-      warmup: "Warm-up (3 min): bear walk, crab walk and back rock.",
+      id: 2, name: "Reflex patterns", weeks: "Weeks 5 to 8", minutes: "about 7 min", emoji: "🦎",
+      warmup: "Starts with a short warm-up: bear walk, crab walk and back rock.",
       exercises: [
-        { id: "w2bear", name: "Warm-up: bear and crab walk", emoji: "🐻", how: "Bear walk across the room, then crab walk back.", dose: "1 min", kind: "timer", secs: 60, works: "Warm-up" },
-        { id: "w2rock", name: "Warm-up: back rock", emoji: "🥚", how: "Hug your knees and rock slowly.", dose: "10 rocks", kind: "reps", reps: 10, works: "Warm-up" },
-        { id: "lizard", name: "Lizard crawl", emoji: "🦎", how: "On your tummy, turn your head to one side as that arm and leg bend up. Switch sides slowly.", dose: "6 each side", kind: "reps", reps: 12, works: "ATNR" },
-        { id: "catcamel", name: "Cat and camel", emoji: "🐈", how: "On hands and knees: look up as your back dips down, then tuck your chin as your back rounds. Keep arms straight.", dose: "8 slow cycles", kind: "reps", reps: 8, works: "STNR" },
-        { id: "crawl", name: "Hands and knees crawl", emoji: "👶", how: "Crawl with opposite hand and knee moving together. Eyes on a target ahead.", dose: "4 lengths of 3 m", kind: "reps", reps: 4, works: "STNR, both sides working together" },
-        { id: "angels", name: "Floor snow angels", emoji: "👼", how: "On your back, slide arms and legs out and in. Then one side only. Then opposite arm and leg.", dose: "8 of each", kind: "reps", reps: 24, works: "Spinal Galant, body map" },
+        { id: "w2bear", name: "Warm-up: bear and crab walk", emoji: "🐻", how: "Bear walk across the room, then crab walk back.", dose: "60 s", kind: "timer", secs: 60, works: "Warm-up" },
+        { id: "w2rock", name: "Warm-up: back rock", emoji: "🥚", how: "Hug your knees and rock slowly.", dose: "30 s · about 10 rocks", kind: "timer", secs: 30, works: "Warm-up" },
+        { id: "lizard", name: "Lizard crawl", emoji: "🦎", how: "On your tummy, turn your head to one side as that arm and leg bend up. Switch sides slowly.", dose: "60 s · about 6 each side", kind: "timer", secs: 60, works: "ATNR" },
+        { id: "catcamel", name: "Cat and camel", emoji: "🐈", how: "On hands and knees: look up as your back dips down, then tuck your chin as your back rounds. Keep arms straight.", dose: "45 s · about 8 slow cycles", kind: "timer", secs: 45, works: "STNR" },
+        { id: "crawl", name: "Hands and knees crawl", emoji: "👶", how: "Crawl with opposite hand and knee moving together. Eyes on a target ahead.", dose: "60 s · about 4 lengths of 3 m", kind: "timer", secs: 60, works: "STNR, both sides working together" },
+        { id: "angels", name: "Floor snow angels", emoji: "👼", how: "On your back, slide arms and legs out and in. Then one side only. Then opposite arm and leg.", dose: "60 s · about 8 of each", kind: "timer", secs: 60, works: "Spinal Galant, body map" },
         { id: "superman2", name: "Superman", emoji: "🦸", how: "On your tummy, lift arms, legs and head and hold.", dose: "30 s", kind: "timer", secs: 30, works: "TLR" },
         { id: "egg2", name: "Egg", emoji: "🥚", how: "On your back, hug your knees, head up, hold.", dose: "30 s", kind: "timer", secs: 30, works: "TLR" },
-        { id: "thumb", name: "Thumb tracking", emoji: "👍", how: "Arm straight, follow your thumb in a slow sideways figure 8. Keep your head still. Cover one eye, then the other, then both open.", dose: "5 each", kind: "reps", reps: 15, works: "Eye tracking for reading" }
+        { id: "thumb", name: "Thumb tracking", emoji: "👍", how: "Arm straight, follow your thumb in a slow sideways figure 8. Keep your head still. Cover one eye, then the other, then both open.", dose: "45 s · about 5 each", kind: "timer", secs: 45, works: "Eye tracking for reading" }
       ]
     },
     {
-      id: 3, name: "Put it all together", weeks: "Weeks 9 to 12", minutes: "15 to 20 min", emoji: "🎯",
-      warmup: "Warm-up (3 min): any favorite moves from phase 1 or 2.",
+      id: 3, name: "Put it all together", weeks: "Weeks 9 to 12", minutes: "about 7 min", emoji: "🎯",
+      warmup: "Starts with a short warm-up of favorite moves from phase 1 or 2.",
       exercises: [
-        { id: "w3", name: "Warm-up: favorite moves", emoji: "🔥", how: "Pick any favorite moves from phase 1 or 2.", dose: "3 min", kind: "timer", secs: 180, works: "Warm-up" },
-        { id: "crosscrawl", name: "Slow cross crawl", emoji: "🔀", how: "Standing, touch opposite elbow to knee, slowly. Then try it with eyes closed.", dose: "20", kind: "reps", reps: 20, works: "Crossing the middle, balance" },
-        { id: "linewalk", name: "Line walk", emoji: "📏", how: "Heel-to-toe forward and backward on a tape line. Then with a beanbag on your head.", dose: "3 lengths each", kind: "reps", reps: 6, works: "Balance, posture" },
-        { id: "onefoot", name: "One-foot catch", emoji: "🦩", how: "Stand on one foot and play catch with a soft ball. Then switch legs.", dose: "10 each leg", kind: "reps", reps: 20, works: "Balance, timing, eye-hand" },
-        { id: "rhythm", name: "Rhythm clapping", emoji: "👏", how: "Clap and stamp along to the beat (tap Beat to turn on the metronome). Then try simple patterns.", dose: "2 to 3 min", kind: "timer", secs: 150, metronome: 60, works: "Timing, sustained attention" },
-        { id: "dualhop", name: "Dual task hop", emoji: "🐸", how: "Hop on a hopscotch grid while counting by 3s or spelling words.", dose: "2 min", kind: "timer", secs: 120, works: "Moving and thinking at once" },
-        { id: "heavy", name: "Heavy finish", emoji: "🧺", how: "Wall push-ups, then carry a laundry basket or a backpack of books.", dose: "1 to 2 min", kind: "timer", secs: 90, works: "Calming" }
+        { id: "w3", name: "Warm-up: favorite moves", emoji: "🔥", how: "Pick any favorite moves from phase 1 or 2.", dose: "60 s", kind: "timer", secs: 60, works: "Warm-up" },
+        { id: "crosscrawl", name: "Slow cross crawl", emoji: "🔀", how: "Standing, touch opposite elbow to knee, slowly. Then try it with eyes closed.", dose: "45 s · about 20", kind: "timer", secs: 45, works: "Crossing the middle, balance" },
+        { id: "linewalk", name: "Line walk", emoji: "📏", how: "Heel-to-toe forward and backward on a tape line. Then with a beanbag on your head.", dose: "60 s · about 3 lengths each", kind: "timer", secs: 60, works: "Balance, posture" },
+        { id: "onefoot", name: "One-foot catch", emoji: "🦩", how: "Stand on one foot and play catch with a soft ball. Then switch legs.", dose: "60 s · about 10 each leg", kind: "timer", secs: 60, works: "Balance, timing, eye-hand" },
+        { id: "rhythm", name: "Rhythm clapping", emoji: "👏", how: "Clap and stamp along to the beat (tap Beat to turn on the metronome). Then try simple patterns.", dose: "60 s", kind: "timer", secs: 60, metronome: 60, works: "Timing, sustained attention" },
+        { id: "dualhop", name: "Dual task hop", emoji: "🐸", how: "Hop on a hopscotch grid while counting by 3s or spelling words.", dose: "60 s", kind: "timer", secs: 60, works: "Moving and thinking at once" },
+        { id: "heavy", name: "Heavy finish", emoji: "🧺", how: "Wall push-ups, then carry a laundry basket or a backpack of books.", dose: "60 s", kind: "timer", secs: 60, works: "Calming" }
       ]
     }
   ],

@@ -4,6 +4,7 @@
   const P = window.PROGRAM;
   const KEY = "lennoxFocus.v1";
   const CHECKPOINTS = [0, 4, 8, 12];
+  const MIN_S = 30, MAX_S = 60; // every exercise lasts 30 to 60 seconds
 
   // ---------- State ----------
   const blank = () => ({
@@ -128,7 +129,7 @@
 
   // ---------- TODAY ----------
   function exercisesFor(phId) {
-    return phase(phId).exercises.map((e) => (e.adjustable && S.adjust[e.id] ? { ...e, secs: S.adjust[e.id] } : e));
+    return phase(phId).exercises.map((e) => (e.kind === "timer" && S.adjust[e.id] ? { ...e, secs: Math.min(MAX_S, Math.max(MIN_S, S.adjust[e.id])) } : e));
   }
   function renderToday() {
     const t = todayISO(), w = currentWeek();
@@ -270,7 +271,7 @@
       center = `<div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="84" stroke="rgba(6,63,56,.15)" stroke-width="14" fill="none"/>
         <circle id="arc" cx="95" cy="95" r="84" stroke="#063f38" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
         <div class="num" id="tnum">${fmt(e.secs)}</div></div>
-        ${e.adjustable ? `<div class="row" style="justify-content:center"><button class="btn clear sm" id="minus">−5 s</button><span>Hold: <b id="holdSecs">${e.secs}</b> s</span><button class="btn clear sm" id="plus">+5 s</button></div>` : ""}`;
+        <div class="row" style="justify-content:center"><button class="btn clear sm" id="minus">−5 s</button><span>Time: <b id="holdSecs">${e.secs}</b> s</span><button class="btn clear sm" id="plus">+5 s</button></div>`;
     } else {
       center = `<div class="counter"><span id="cnt">0</span><small> / ${e.reps}</small></div>
         <button class="tapper" id="tap">TAP<br><span style="font-size:15px;font-weight:600">after each one</span></button>`;
@@ -309,8 +310,8 @@
           draw();
         }, 100);
       };
-      if (e.adjustable) {
-        const adj = (d) => { if (running) return; total = Math.min(60, Math.max(5, total + d)); left = total; S.adjust[e.id] = total; e.secs = total; save(); $("#holdSecs").textContent = total; draw(); };
+      {
+        const adj = (d) => { if (running) return; total = Math.min(MAX_S, Math.max(MIN_S, total + d)); left = total; S.adjust[e.id] = total; e.secs = total; save(); $("#holdSecs").textContent = total; draw(); };
         $("#minus").onclick = () => adj(-5); $("#plus").onclick = () => adj(5);
       }
     } else {
