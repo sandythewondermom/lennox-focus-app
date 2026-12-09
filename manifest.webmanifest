@@ -1,0 +1,13 @@
+{
+  "name": "Lennox's Focus Program",
+  "short_name": "Focus",
+  "description": "A daily 12-week movement, sensory and homework routine.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#2f6fdf",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

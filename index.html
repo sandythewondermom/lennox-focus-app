@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lennox's Focus Program</title>
+  <meta name="description" content="A daily 12-week movement, sensory and homework routine.">
+  <meta name="theme-color" content="#2f6fdf">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🧠</span>
+      <div>
+        <div class="title" id="appTitle">Lennox's Focus Program</div>
+        <div class="subtitle" id="weekLabel"></div>
+      </div>
+    </div>
+    <div class="stars" id="starCount" title="Stars earned">⭐ 0</div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="today" class="active"><span>🏃</span>Today</button>
+    <button data-tab="homework"><span>✏️</span>Homework</button>
+    <button data-tab="senses"><span>🌈</span>Senses</button>
+    <button data-tab="progress"><span>📈</span>Progress</button>
+    <button data-tab="more"><span>☰</span>More</button>
+  </nav>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
