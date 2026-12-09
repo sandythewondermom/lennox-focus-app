@@ -4,6 +4,6 @@
 // NEVER put the "secret" or "service_role" key here.
 window.CLOUD_CONFIG = {
   url: "",
-  key: "",
+  key: "sb_publishable_aBvQ8raxuFzWfsI2MRf8ZA_FKAdUVHk",
   app: "focus-program"
 };
