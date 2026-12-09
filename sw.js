@@ -1,5 +1,5 @@
 // Lets the app open without internet after the first visit.
-const CACHE = "lennox-focus-v1";
+const CACHE = "lennox-focus-v2";
 const FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

@@ -267,8 +267,8 @@
     const e = st.exs[i], n = st.exs.length;
     let center = "";
     if (e.kind === "timer") {
-      center = `<div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="84" stroke="rgba(255,255,255,.25)" stroke-width="14" fill="none"/>
-        <circle id="arc" cx="95" cy="95" r="84" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
+      center = `<div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="84" stroke="rgba(6,63,56,.15)" stroke-width="14" fill="none"/>
+        <circle id="arc" cx="95" cy="95" r="84" stroke="#063f38" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
         <div class="num" id="tnum">${fmt(e.secs)}</div></div>
         ${e.adjustable ? `<div class="row" style="justify-content:center"><button class="btn clear sm" id="minus">−5 s</button><span>Hold: <b id="holdSecs">${e.secs}</b> s</span><button class="btn clear sm" id="plus">+5 s</button></div>` : ""}`;
     } else {
@@ -462,7 +462,7 @@
   function drawPie() {
     const pie = $("#pie"); if (!pie) return;
     const frac = hw.total ? hw.left / hw.total : 0;
-    const color = hw.mode === "work" ? "#e04848" : hw.mode === "break" ? "#1f9d63" : "#e8792b";
+    const color = hw.mode === "work" ? "#2fd3b5" : hw.mode === "break" ? "#39ff14" : "#e8792b";
     pie.style.background = `conic-gradient(${color} ${frac * 360}deg, #f1f3f7 0)`;
     $("#hwTime").textContent = fmt(hw.left);
   }
@@ -543,7 +543,7 @@
       </tbody></table></div>`;
   }
   function chart() {
-    const series = [["focus", "#2f6fdf", "Homework focus"], ["starts", "#e8792b", "Starts alone"], ["calm", "#1f9d63", "Calm body"]];
+    const series = [["focus", "#0d9483", "Homework focus"], ["starts", "#e8792b", "Starts alone"], ["calm", "#2bd90f", "Calm body"]];
     const has = series.some(([id]) => Object.values(S.tracker).some((r) => r && r[id]));
     if (!has) return `<p class="muted small">Your chart appears here once you fill in a check-in or two.</p>`;
     const W = 340, H = 180, L = 28, R = 10, T = 10, B = 26;
