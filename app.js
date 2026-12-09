@@ -16,7 +16,7 @@
     try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); }
     catch (e) { return blank(); }
   }
-  function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+  function save() { S._updatedAt = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); if (window.Cloud) window.Cloud.queue(); }
 
   // ---------- Dates ----------
   const pad = (n) => String(n).padStart(2, "0");
@@ -683,6 +683,7 @@
   function renderSettings() {
     const w = currentWeek();
     view.innerHTML = `${backBtn()}
+      <div class="card" id="cloudBox"></div>
       <div class="card"><h2>⚙️ Settings</h2>
         <label class="field">Child's name<input id="setName" value="${esc(P.childName)}"></label>
         <label class="field">Day 1 of exercises<input type="date" id="setStart" value="${S.startDate || ""}"></label>
@@ -702,6 +703,7 @@
       </div>
       <div class="card"><h2>Start over</h2><p class="small">Erases all progress on this device.</p><button class="btn danger" id="reset">Erase everything</button></div>`;
     bindBack();
+    if (window.Cloud) window.Cloud.renderBox($("#cloudBox"));
     $("#setName").oninput = (e) => { const n = e.target.value.trim(); if (n) { S.childName = n; P.childName = n; save(); header(); } };
     $("#setStart").onchange = (e) => { S.startDate = e.target.value || null; save(); trackWeek = null; checkpoint = null; render(); toast("Start date saved"); };
     $("#setPhase").onchange = (e) => { S.phaseOverride = e.target.value ? Number(e.target.value) : null; save(); render(); toast("Phase saved"); };
@@ -721,6 +723,17 @@
       else { b.dataset.confirm = "1"; b.textContent = "Tap again to erase everything"; }
     };
   }
+
+  // Used by cloud.js to read and replace the saved data
+  window.FocusApp = {
+    get: () => S,
+    replace(data) {
+      S = Object.assign(blank(), data);
+      P.childName = S.childName || P.childName;
+      localStorage.setItem(KEY, JSON.stringify(S));
+      trackWeek = null; checkpoint = null; render();
+    }
+  };
 
   // ---------- Boot ----------
   if (S.childName) P.childName = S.childName;
